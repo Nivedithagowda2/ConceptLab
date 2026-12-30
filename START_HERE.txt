@@ -1,0 +1,16 @@
+CONCEPTLAB — QUICK START (WINDOWS)
+
+1. Extract this ZIP file.
+2. Open the extracted ConceptLab folder. You must see package.json in this folder.
+3. Click the File Explorer address bar, type powershell, and press Enter.
+4. Run: npm install
+5. Run: Copy-Item .env.example .env
+6. Open .env and paste your own Groq key after GROQ_API_KEY= (optional; needed only for AI answers).
+7. Run: npm start
+8. Open: http://localhost:3000
+
+IMPORTANT:
+- Run the commands in the folder that contains package.json.
+- Never share your .env file or upload it to GitHub.
+- The 3D lessons and quizzes work without an AI key.
+- Drag a 3D model to rotate it, scroll to zoom, and click a part or its label to learn about it.

@@ -1,0 +1,117 @@
+:root{--paper:#EEF2F6;--grid:#DDE5EE;--ink:#16213E;--bio:#2E7D32;--phy:#2F5DA8;--chem:#7B4FB8;--gold:#F0A500;--bad:#C0392B}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.top{display:flex;gap:16px;align-items:baseline;padding:14px 20px;background:var(--ink);color:#fff}
+.brand{font:700 1.4rem Georgia,serif;color:#fff;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font:700 2rem/1.2 Georgia,serif;margin:.3em 0}
+h1.bio{color:var(--bio)}h1.phy{color:var(--phy)}h1.chem{color:var(--chem)}
+h3{margin:0 0 8px;font-size:1.05rem}
+a{color:var(--phy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.intro p{max-width:60ch}
+.prog{font-weight:600}
+.filters,.bar,.wi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button{font:inherit;padding:8px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;cursor:pointer}
+button:hover:not(:disabled){background:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:block;background:#fff;padding:14px 16px;border:2px solid var(--ink);border-left-width:10px;border-radius:4px;color:var(--ink);text-decoration:none}
+.card:hover{background:#FFF8E1}
+.card.bio{border-left-color:var(--bio)}.card.phy{border-left-color:var(--phy)}.card.chem{border-left-color:var(--chem)}
+.card h2{margin:2px 0;font:700 1.25rem Georgia,serif}
+.card p{margin:4px 0 8px;font-size:.95rem}
+.card .sub{font-size:.85rem;font-weight:600}
+.score{font-size:.9rem;font-weight:600}
+.back{display:inline-block;margin-top:4px}
+canvas{width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:4px;display:block}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:14px 16px;margin:14px 0}
+.panel label{display:block;margin:10px 0}
+.panel input[type=range]{display:block;width:100%;max-width:420px}
+.result{min-height:1.6em;margin:8px 0 0}
+.opts{display:grid;gap:8px;max-width:420px}
+.opts button{text-align:left}
+.opts .good{background:#C8E6C9;border-color:var(--bio)}
+.opts .bad{background:#FFCDD2;border-color:var(--bad)}
+.big{font-size:1.3rem;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,canvas,.bar,.back,h1,.panel:not(:last-of-type){display:none}.panel{border:0}}
+
+/* ConceptLab 3D learning stage */
+.three-stage{width:100%;height:410px;overflow:hidden;border:1px solid #263b5e;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#172b4b 0%,#0b1428 72%);box-shadow:0 18px 45px rgba(15,31,58,.18);position:relative;margin:12px 0}
+.three-stage canvas{width:100%!important;height:100%!important;display:block;border:0;border-radius:0;background:transparent;touch-action:none;cursor:grab}
+.three-stage canvas:active{cursor:grabbing}
+@media(max-width:600px){.three-stage{height:340px}}
+
+
+/* Premium interactive 3D explorer + AI teacher */
+.cl3d,.teacher{margin:20px 0 24px;border:1px solid #263c5d;border-radius:20px;overflow:hidden;background:#0a1428;color:#edf5ff;box-shadow:0 18px 50px rgba(12,25,49,.16)}
+.cl3d-head,.teacher-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:linear-gradient(120deg,#132b4b,#101a31)}
+.cl3d h2,.teacher h2{font:700 1.45rem/1.2 Georgia,serif;margin:4px 0;color:#f4f8ff}.cl3d p,.teacher p{margin:5px 0;color:#b7c7dd;font-size:.9rem}
+.eyebrow{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:#71d9d1}.cl3d-actions{display:flex;gap:8px;flex-wrap:wrap}.cl3d button,.teacher button,.video-file{font-size:.84rem;border:1px solid #426184;background:#1b3557;color:#eff7ff;border-radius:10px;padding:8px 12px}.cl3d button:hover,.teacher button:hover,.video-file:hover{background:#28517d;color:white}
+.cl3d-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.8fr);gap:0}.cl3d-view{position:relative;min-height:410px;background:radial-gradient(ellipse at 50% 45%,#1a3960 0%,#0b1428 70%)}.cl3d-canvas{height:410px;width:100%;touch-action:none}.cl3d-canvas canvas{width:100%!important;height:100%!important;display:block;border:0;background:transparent;cursor:grab}.cl3d-canvas canvas:active{cursor:grabbing}.cl3d-hint{position:absolute;left:14px;bottom:12px;color:#a8bfdc;background:#0a1428bb;border:1px solid #2a466b;border-radius:20px;padding:5px 10px;font-size:.72rem;pointer-events:none}
+.cl3d-info{padding:22px;background:#111f37;border-left:1px solid #263c5d}.cl3d-info h3{font-size:1.3rem;margin:12px 0;color:#fff}.cl3d-info p{font-size:.94rem;line-height:1.55;color:#d0deef}.cl3d-real{margin:15px 0;padding:12px;border-left:3px solid #4dd6c8;background:#1a304d;border-radius:0 9px 9px 0;color:#d7e7f5;font-size:.86rem}.cl3d-labels{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.cl3d .cl3d-label{padding:6px 10px;border-radius:18px;font-size:.76rem}.cl3d .cl3d-label.active{background:#55d6c0;color:#092033;border-color:#55d6c0;font-weight:800}
+.teacher{background:#101c31}.teacher-head{background:linear-gradient(120deg,#172c4c,#13223b)}.teacher-status{white-space:nowrap;color:#73e0b3;font-size:.8rem}.teacher-video{margin:16px;padding:15px;border:1px solid #304969;border-radius:13px;background:#142640}.teacher-video>div p{margin-bottom:12px}.video-file{display:inline-flex;align-items:center;cursor:pointer}.video-file input{width:1px;height:1px;opacity:0;position:absolute}.teacher-video video{display:block;width:100%;max-height:340px;margin-top:12px;border-radius:10px;background:#050a13}.teacher textarea,.teacher-chat input{width:100%;font:inherit;color:#f2f7ff;background:#0b1729;border:1px solid #385271;border-radius:10px;padding:11px;margin-top:12px}.teacher textarea:focus,.teacher-chat input:focus{outline:2px solid #4dd6c8;outline-offset:1px}.teacher-chat{padding:0 16px 16px}.teacher-messages{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px 2px}.teacher-msg{max-width:92%;white-space:pre-wrap;line-height:1.55;padding:11px 14px;border-radius:13px;font-size:.91rem}.teacher-msg.bot{align-self:flex-start;background:#1c3555;color:#e5f0ff;border:1px solid #2d4c70}.teacher-msg.user{align-self:flex-end;background:#176b68;color:#fff}.teacher-chat form{display:flex;gap:8px}.teacher-chat input{margin:0;min-width:0;flex:1}.teacher-chat button{background:#1a8078;border-color:#35b7aa}.teacher-foot{font-size:.72rem;color:#8ea6c4;margin-top:10px}
+@media(max-width:680px){.cl3d-head,.teacher-head{align-items:flex-start;flex-direction:column}.cl3d-layout{grid-template-columns:1fr}.cl3d-info{border-left:0;border-top:1px solid #263c5d}.cl3d-view,.cl3d-canvas{min-height:330px;height:330px}.teacher-chat form{flex-direction:column}.teacher-chat button{width:100%}}
+
+
+/* ConceptLab 3D lab interface */
+:root{--math:#b56b2d}
+h1.math{color:var(--math)}
+.card.math{border-left-color:var(--math)}
+.three-stage{height:440px;min-height:360px;border:1px solid #294765;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1b3b5b 0%,#0a1729 72%);box-shadow:0 18px 48px rgba(4,13,26,.28);margin:16px 0;position:relative}
+.three-stage canvas{width:100%!important;height:100%!important;display:block;border:0;border-radius:0;background:transparent;touch-action:none;cursor:grab}
+.three-stage canvas:active{cursor:grabbing}
+.part-info{border:1px solid #294765;border-left:5px solid #4dd6c8;background:#10243a;color:#e9f3ff;border-radius:12px}
+.part-info h3{color:#76e0d1}.part-info p{color:#d0dfef}
+.part-labels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.part-label{font-size:.82rem;padding:6px 11px;border-radius:18px;background:#132b45;border:1px solid #426487;color:#eaf4ff}
+.part-label:hover{background:#23547a;color:#fff}
+.teacher{background:#0e1e32;color:#eaf3ff;border:1px solid #294765;border-radius:16px;padding:16px}
+.teacher h2{color:#f3f8ff;margin:0 0 6px}.teacher>p{color:#b9cce0}
+.teacher-messages{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;padding:12px 2px}
+.teacher-msg{max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:11px 14px;border-radius:13px;font-size:.92rem}
+.teacher-msg.bot{align-self:flex-start;background:#1b3552;color:#e6f1ff;border:1px solid #315474}
+.teacher-msg.user{align-self:flex-end;background:#176b68;color:#fff}
+.teacher-chat{display:flex;gap:9px;align-items:center}
+.teacher-question{flex:1;min-width:0;padding:11px 12px;border:1px solid #456482;border-radius:10px;background:#08182a;color:#f4f8ff;font:inherit}
+.teacher-chat button{background:#187d78;color:#fff;border-color:#39b8a8;white-space:nowrap}
+.teacher-chat button:disabled{opacity:.6}
+.teacher-foot{font-size:.78rem;color:#9bb2cb;margin:10px 0 0}
+@media(max-width:640px){.three-stage{height:360px}.teacher-chat{align-items:stretch;flex-direction:column}.teacher-chat button{width:100%}.part-labels{gap:6px}}
+
+/* Anchored labels rendered over the live 3D model */
+.three-stage{isolation:isolate}
+.cl3d-overlay-labels{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.cl3d-overlay-label{position:absolute;transform:translate(-50%,-50%);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;padding:4px 9px;border:1px solid rgba(119,224,216,.9);border-radius:999px;background:rgba(5,19,36,.88);color:#eaffff;font:600 11px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0008;backdrop-filter:blur(5px);cursor:pointer}
+.cl3d-overlay-label:hover,.cl3d-overlay-label:focus-visible{background:#176e79;border-color:#a7fff0;color:#fff}
+.cl3d-detail-toolbar{position:absolute;z-index:6;top:12px;left:12px}
+.cl3d-detail-toolbar button,.inspect-inside{border:1px solid #55d6c0;border-radius:9px;background:#123c4c;color:#eaffff;padding:8px 12px;font-weight:700;cursor:pointer}
+.cl3d-detail-toolbar button:hover,.inspect-inside:hover{background:#176e79}
+
+
+/* Student login and account controls */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top>span{flex:1}
+.auth-area{display:flex;align-items:center;gap:10px;margin-left:auto}
+.auth-welcome{font-size:.86rem;color:#fff}
+.top .auth-logout{border-color:#8da7c4;background:#193653;color:#fff;padding:6px 11px;font-size:.82rem}
+.top .auth-logout:hover{background:#28517d}
+.auth-shell{min-height:65vh;display:grid;place-items:center;padding:28px 12px}
+.auth-panel{width:min(100%,440px);padding:28px;background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:0 16px 42px #14233a18}
+.auth-panel h1{font-size:1.8rem;margin:0 0 8px;color:var(--ink)}
+.auth-intro,.auth-note{color:#536276;line-height:1.5}
+.auth-tabs{display:flex;gap:8px;margin:20px 0 14px;flex-wrap:wrap}
+.auth-tabs button{flex:1;font-size:.9rem}
+.auth-tabs button.active{background:var(--ink);color:#fff}
+.auth-form{display:grid;gap:14px}
+.auth-form label{display:grid;gap:6px;font-weight:650;font-size:.9rem}
+.auth-form input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #aab6c4;border-radius:7px;font:inherit}
+.auth-form input:focus{outline:3px solid #f2c85b;outline-offset:1px}
+.auth-form .auth-submit{background:var(--ink);color:#fff;border-color:var(--ink);padding:11px;font-weight:700}
+.auth-form .auth-submit:hover{background:#28466a}
+.auth-message{min-height:1.4em;color:#a12c2c;font-size:.9rem}
+.auth-note{font-size:.78rem;margin:10px 0 0}
+.auth-loading{text-align:center;padding:50px 10px;color:#52657a}
+@media(max-width:600px){.top{align-items:flex-start}.top>span{order:3;flex-basis:100%}.auth-area{margin-left:auto}.auth-welcome{font-size:.78rem}}

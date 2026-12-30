@@ -1,0 +1,15 @@
+{
+  "name": "conceptlab-interactive-learning",
+  "version": "3.2.0",
+  "private": true,
+  "description": "ConceptLab interactive 3D learning lab for Biology, Physics, Chemistry and Mathematics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
